@@ -1,14 +1,7 @@
-import { JSX } from "preact";
 import { transformSourceProps, UnpicSourceProps } from "@unpic/core";
-import { UnSignal } from "./index.js";
+import type { SourceAttributes } from "./types";
 export type SourceProps = UnpicSourceProps;
 
 export function Source(props: SourceProps) {
-  return (
-    <source
-      {...transformSourceProps<
-        UnSignal<JSX.SourceHTMLAttributes<HTMLSourceElement>>
-      >(props)}
-    />
-  );
+  return <source {...transformSourceProps<SourceAttributes>(props)} />;
 }

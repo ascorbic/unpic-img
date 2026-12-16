@@ -3,15 +3,12 @@ import {
   type UnpicBaseImageProps,
   type Operations,
 } from "@unpic/core/base";
-import { JSX } from "preact";
-import { UnSignal } from "../index";
-
-type ImgPropsWithoutSignals = UnSignal<JSX.ImgHTMLAttributes<HTMLImageElement>>;
+import type { ImgAttributes } from "../types";
 
 export type ImageProps<
   TOperations extends Operations,
   TOptions,
-> = UnpicBaseImageProps<TOperations, TOptions, ImgPropsWithoutSignals>;
+> = UnpicBaseImageProps<TOperations, TOptions, ImgAttributes>;
 
 export function Image<T extends Operations, O>({
   transformer,
@@ -19,12 +16,10 @@ export function Image<T extends Operations, O>({
 }: ImageProps<T, O>) {
   return (
     <img
-      {...transformBaseImageProps<
-        T,
-        O,
-        ImgPropsWithoutSignals,
-        ImgPropsWithoutSignals["style"]
-      >({ transformer, ...props })}
+      {...transformBaseImageProps<T, O, ImgAttributes, ImgAttributes["style"]>({
+        transformer,
+        ...props,
+      })}
     />
   );
 }
