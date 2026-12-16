@@ -15,6 +15,7 @@ export interface Props<TOperations extends Operations, TOptions> extends /* @vue
   cdn?: string;
   fallback?: string;
   aspectRatio?: number;
+  breakpoints?: number[];
   transformer: TransformerFunction<TOperations, TOptions>;
   operations?: TOperations;
   options?: TOptions;

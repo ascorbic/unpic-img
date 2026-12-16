@@ -14,6 +14,9 @@ export interface Props extends /* @vue-ignore */ SourceHTMLAttributes {
   cdn?: string;
   fallback?: string;
   aspectRatio?: number;
+  breakpoints?: number[];
+  operations?: UnpicSourceProps["operations"];
+  options?: UnpicSourceProps["options"];
 }
 
 const props = defineProps<Props>();

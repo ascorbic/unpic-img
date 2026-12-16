@@ -12,9 +12,11 @@ export interface Props extends /* @vue-ignore */ ImgHTMLAttributes {
   height?: string | number;
   layout?: "fixed" | "constrained" | "fullWidth";
   cdn?: string;
+  fallback?: string;
   priority?: boolean;
   background?: string;
   aspectRatio?: number;
+  breakpoints?: number[];
   objectFit?:
   | "contain"
   | "cover"
