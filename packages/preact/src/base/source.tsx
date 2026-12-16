@@ -3,20 +3,17 @@ import {
   type UnpicBaseSourceProps,
   type Operations,
 } from "@unpic/core/base";
-import { UnSignal } from "..";
+import type { SourceAttributes } from "../types";
 export type { UnpicBaseSourceProps as SourceProps };
-import { JSX } from "preact";
 
 export function Source<TOperations extends Operations, TOptions>(
   props: UnpicBaseSourceProps<TOperations, TOptions>,
 ) {
   return (
     <source
-      {...transformBaseSourceProps<
-        UnSignal<JSX.SourceHTMLAttributes<HTMLSourceElement>>,
-        TOperations,
-        TOptions
-      >(props)}
+      {...transformBaseSourceProps<SourceAttributes, TOperations, TOptions>(
+        props,
+      )}
     />
   );
 }

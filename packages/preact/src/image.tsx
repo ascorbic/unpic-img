@@ -1,11 +1,8 @@
 import { transformProps, UnpicImageProps } from "@unpic/core";
-import { JSX } from "preact";
-import { UnSignal } from ".";
+import type { ImgAttributes } from "./types";
 
-type ImgPropsWithoutSignals = UnSignal<JSX.ImgHTMLAttributes<HTMLImageElement>>;
-
-export type ImageProps = UnpicImageProps<ImgPropsWithoutSignals>;
+export type ImageProps = UnpicImageProps<ImgAttributes>;
 
 export function Image(props: ImageProps) {
-  return <img {...transformProps<ImgPropsWithoutSignals>(props)} />;
+  return <img {...transformProps<ImgAttributes>(props)} />;
 }
