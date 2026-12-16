@@ -261,12 +261,6 @@ export function transformSharedProps<
     props.decoding ||= "async";
   }
 
-  // If the user has set the alt attribute to an empty string and not set
-  // the role, we assume the image is decorative and set it to presentation
-  if (props.alt === "") {
-    props.role ||= "presentation";
-  }
-
   // Calculate dimensions from aspect ratio
   if (aspectRatio) {
     if (width) {

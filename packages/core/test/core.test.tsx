@@ -35,6 +35,28 @@ describe("Core", () => {
     );
   });
 
+  describe("with an empty alt", () => {
+    const src =
+      "https://res.cloudinary.com/example/image/upload/images/my-image";
+
+    test('doesn\'t add a role, because alt="" already marks the image as decorative', () => {
+      const props = transformProps({ src, width: 800, height: 600, alt: "" });
+      expect(props.alt).toEqual("");
+      expect(props.role).toBeUndefined();
+    });
+
+    test("keeps a role that was set", () => {
+      const props = transformProps({
+        src,
+        width: 800,
+        height: 600,
+        alt: "",
+        role: "presentation",
+      });
+      expect(props.role).toEqual("presentation");
+    });
+  });
+
   test("doesn't throw if props are empty", () => {
     const props = transformBaseImageProps({} as any);
     expect(props).toBeDefined();
