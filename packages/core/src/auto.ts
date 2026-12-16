@@ -38,12 +38,13 @@ export function transformProps<
   ...props
 }: UnpicImageProps<TImageAttributes, TStyle>): TImageAttributes {
   cdn ??= getProviderForUrl(props.src) || fallback;
-  if (!cdn) {
-    return props as TImageAttributes;
-  }
-  const transformer = getTransformerForCdn(cdn);
-  if (!transformer) {
-    return props as TImageAttributes;
+  const transformer = cdn ? getTransformerForCdn(cdn) : undefined;
+  if (!cdn || !transformer) {
+    // The src can't be transformed, but the layout props still apply, and
+    // unpic-only props such as `aspectRatio` must not reach the DOM.
+    return transformBaseImageProps(
+      props as UnpicBaseImageProps<never, never, TImageAttributes, TStyle>,
+    );
   }
   return transformBaseImageProps({
     ...props,
