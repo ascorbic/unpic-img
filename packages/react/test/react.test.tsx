@@ -1,4 +1,4 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Image, Source } from "../src";
 import {
@@ -45,5 +45,44 @@ describe("the React component", () => {
     expect(img.dataset.ok).toBe("true");
     expect(img.getAttribute("aria-label")).toBe("A cool image");
     expectImagePropsToMatchTransformed(img, props);
+  });
+
+  describe("with a src that isn't on a supported image CDN", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    test("renders without React unknown-prop warnings", () => {
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      render(
+        <Image
+          src="/images/logo.png"
+          alt="Local logo"
+          height={40}
+          aspectRatio={3.76}
+          objectFit="contain"
+        />,
+      );
+      expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    test("renders the image with its calculated size", () => {
+      render(
+        <Image
+          src="/images/logo.png"
+          alt="Local logo"
+          height={40}
+          aspectRatio={3.76}
+        />,
+      );
+      const img = screen.getByAltText<HTMLImageElement>("Local logo");
+      expect(img.getAttribute("src")).toBe("/images/logo.png");
+      expect(img.getAttribute("width")).toBe("150");
+      expect(img.getAttribute("height")).toBe("40");
+      expect(img.hasAttribute("aspectratio")).toBe(false);
+      expect(img.hasAttribute("layout")).toBe(false);
+    });
   });
 });

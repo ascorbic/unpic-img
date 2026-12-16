@@ -72,6 +72,11 @@ layout shift. Unlike most other image components, it does not use any
 client-side JavaScript by default, and generates just a single `<img>` tag
 without any wrapper divs or padding elements.
 
+If the image isn't on a supported CDN and you haven't set a `fallback` provider,
+the image can't be resized, so there is no `srcset`. The component still applies
+the layout styles, lazy loading and the dimensions calculated from
+`aspectRatio`.
+
 ## What HTML does this generate?
 
 <details>
