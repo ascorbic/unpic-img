@@ -9,7 +9,7 @@ import type { ExternalImageService, ImageTransform } from "astro";
 import type { UnpicConfig } from "../service.js";
 import { transformUrl, type ImageCdn, type UrlTransformerOptions } from "unpic";
 import { env } from "node:process";
-import { getEndpointOptions } from "../utils.js";
+import { getEndpointOptions, styleToString } from "../utils.js";
 
 /**
  * Tries to detect a default image service based on the environment.
@@ -108,14 +108,17 @@ const service: ExternalImageService<UnpicConfig> = {
       imageConfig.service.config,
     );
     // We omit src and srcset because they're handled by other hooks
-    const { src, srcset, ...props } = transformProps({
+    const { src, srcset, style, ...props } = transformProps({
       ...transformOptions,
       src: transformOptions.url.toString(),
     } as UnpicImageProps<
       astroHTML.JSX.ImgHTMLAttributes,
       astroHTML.JSX.ImgHTMLAttributes["style"]
     >);
-    return props;
+    // Astro writes these attributes straight into the tag, so the style has to
+    // be a CSS string rather than the object the framework packages use.
+    const styleString = style ? styleToString(style) : "";
+    return styleString ? { ...props, style: styleString } : props;
   },
 };
 
